@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+
+# capture / reverse-engineering workspace (not part of the app)
+_capture
+index_raw.html
+assets

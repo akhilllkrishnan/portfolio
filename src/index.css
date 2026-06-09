@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* class-based dark mode (toggle .dark on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ----------------------------------------------------------------------------
+   Design tokens — extracted 1:1 from akhilkrishnan.me, extended for theming.
+   Utilities (bg-canvas, text-ink, …) read these vars, so overriding them
+   under html.dark flips the whole site with zero component changes.
+---------------------------------------------------------------------------- */
+@theme {
+  --color-page: #ffffff; /* outer 10px frame */
+  --color-canvas: #edf0f4; /* section background */
+  --color-surface: #ffffff; /* cards */
+  --color-ink: #202a4d; /* primary headings */
+  --color-ink-strong: #050505; /* strong text */
+  --color-near-black: #070707; /* nav pill (constant) */
+  --color-muted: #7d7d7d; /* body copy */
+  --color-muted-2: #9ba1a5; /* captions */
+  --color-line: #e8e9eb;
+  --color-line-2: #d0d8e2;
+  --color-primary: #050505; /* dark CTA bg */
+  --color-on-primary: #ffffff;
+  --color-accent: #ffcb21; /* quote badge / accents */
+  --color-accent-strong: #e3a410;
+
+  --font-display: "Google Sans Flex", "Google Sans Flex Placeholder", sans-serif;
+  --font-gsans: "Google Sans", "Google Sans Placeholder", sans-serif;
+  --font-geist: "Geist", "Geist Placeholder", sans-serif;
+  --font-inter: "Inter", "Inter Placeholder", sans-serif;
+  --font-hand: "Gochi Hand", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --grid-stroke: #dde2e9;
+}
+
+html.dark {
+  --color-page: #08090c;
+  --color-canvas: #0d0f14;
+  --color-surface: #14171e;
+  --color-ink: #eef1f6;
+  --color-ink-strong: #f3f5f8;
+  --color-muted: #969ca6;
+  --color-muted-2: #6f7782;
+  --color-line: #262a34;
+  --color-line-2: #2c313c;
+  --color-primary: #ffffff;
+  --color-on-primary: #0a0a0a;
+  --grid-stroke: #1e222b;
+}
+
+/* ----------------------------------------------------------------------------
+   Base
+---------------------------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #0a0a0a;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Reusable type styles (measured from source)
+---------------------------------------------------------------------------- */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--color-muted);
+  }
+
+  .section-label {
+    font-family: var(--font-gsans);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 31.2px;
+    letter-spacing: -0.24px;
+    color: var(--color-ink);
+  }
+
+  .content-heading {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 39px;
+    letter-spacing: -1.2px;
+    color: var(--color-ink);
+  }
+
+  .body-text {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--color-muted);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 48px;
+    letter-spacing: -1.92px;
+    color: var(--color-ink);
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+  }
+
+  /* Hero plus-grid background */
+  .grid-bg {
+    background-color: var(--color-canvas);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='66'%3E%3Cg fill='none' stroke='%23dde2e9' stroke-width='1'%3E%3Cpath d='M33 29v8M29 33h8'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: center top;
+  }
+  html.dark .grid-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='66'%3E%3Cg fill='none' stroke='%231e222b' stroke-width='1'%3E%3Cpath d='M33 29v8M29 33h8'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* secondary pill button (Read More / Resume) — flips with theme */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 100px;
+    font-family: var(--font-inter);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    background: var(--color-surface);
+    color: var(--color-ink-strong);
+    border: 1px solid var(--color-line);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+
+  /* primary (dark) pill — Read Case Study */
+  .pill-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 100px;
+    font-family: var(--font-inter);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .pill:hover,
+  .pill-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(32, 42, 77, 0.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 36px;
+    line-height: 38px;
+    letter-spacing: -1.44px;
+  }
+  .content-heading {
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -1px;
+  }
+}
+
+/* Respect reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
